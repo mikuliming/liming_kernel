@@ -2,7 +2,7 @@
   "schema_version": 1,
   "channel": "stable",
   "repository": "https://github.com/mikuliming/liming_kernel",
-  "updated_at": "2026-11-18T22:22:08.524825+08:00",
+  "updated_at": "2026-11-28T21:40:00+08:00",
   "key_id": "ed25519-49651e3adf306dc5",
   "module_name": "liming_kernel",
   "module_parameters": {
@@ -34,20 +34,20 @@
       "client_protocol_max": 2
     },
     "5.15": {
-      "version": "2026.11.6.25",
-      "version_code": 2026110625,
+      "version": "2026.11.28.1",
+      "version_code": 2026112801,
       "target": "android13-5.15",
       "architecture": "aarch64",
       "page_size": 4096,
       "package_format": "LMKOv1",
-      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.11.6.25/liming_kernel-5.15.lmko",
-      "path": "ko/2026.11.6.25/liming_kernel-5.15.lmko",
-      "size": 3774004,
-      "sha256": "0877e9a6c4cd3d40f513cb73dc59b2a24933f4e3ad443a5d833dbbb5a475b473",
-      "plaintext_size": 3773896,
-      "plaintext_sha256": "586ed39a98ca8294297515a493643cb574b62d778c832c61d0fa3c024531c955",
+      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.11.28.1/liming_kernel-5.15.lmko",
+      "path": "ko/2026.11.28.1/liming_kernel-5.15.lmko",
+      "size": 3791700,
+      "sha256": "9b5b9a5a213a1adf79c7b89c29f131c174c1fd9809b0a741b6b87d5b2593c9c9",
+      "plaintext_size": 3791592,
+      "plaintext_sha256": "efd9bfc7a1d9f6fdb0f19e42e08d8d8761fc1680541da4df54d79d66e119fb19",
       "vermagic": "5.15.194-android13-5.15.194_r00-dirty SMP preempt mod_unload modversions aarch64",
-      "validation": "2026.11.6.25 makes the sensor hook load on vendor 6.1 kernels (MEIZU 21, 6.1.25-android14-11). The 6.1 package no longer imports iov_iter_advance, which that kernel does not export, and no longer imports anon_inode_getfile, whose vendor-built struct file_operations makes the modversions CRC disagree and aborts the whole load with \"disagrees about version of symbol\". The unused iov_iter_advance() call is removed from the send path (the msghdr iterator is still restored), and the four anon_inode_getfile() call sites (touch forward, native notice, register relay, PTE transport) now go through ctf_anon_inode_getfile(), which resolves the address through the driver resolver and calls it from a __nocfi trampoline, returning ERR_PTR(-ENOENT) when absent. Verified on MEIZU 21: insmod succeeds, no unknown-symbol or CRC errors, \"liming: sensor ready active=16 buffers=16x32768 rules=8\". The other five branches are unchanged code rebuilt from the same source tree and import-audited.",
+      "validation": "2026.11.28.1 adds the vivo RSC QoS/SVP workaround to the 5.15 branch. On load, if /sys/rsc/qos/qos_enable and qos_cpu_enable exist, the driver writes 0 and keeps it off, avoiding the vendor enqueue_svp_task/pick_first_svp_task brk #0x5512 observed on V2243A (5.15.178, Android 15). Non-vivo kernels lack these nodes and skip. Rebuilt from the same 5.15 source tree used for 2026.11.6.25.",
       "client_protocol_min": 2,
       "client_protocol_max": 2
     },
@@ -123,27 +123,6 @@
       "client_protocol_min": 2,
       "client_protocol_max": 2
     },
-    "5.4": {
-      "version": "2026.11.16.1",
-      "version_code": 2026111601,
-      "target": "android12-5.4",
-      "architecture": "aarch64",
-      "page_size": 4096,
-      "package_format": "LMKOv1",
-      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.11.16.1/liming_kernel-5.4.lmko",
-      "path": "ko/2026.11.16.1/liming_kernel-5.4.lmko",
-      "size": 3627364,
-      "sha256": "0017062c41982f3bd726511e2a526c1f044a296975ba1dcab10c5aa135872943",
-      "plaintext_size": 3627256,
-      "plaintext_sha256": "cfd54acceb9e64c448d525201f0c7eca3d7c7a65506ba36379ee6bdf8e3d7b91",
-      "vermagic": "5.4.302-gac9818bd36ad SMP preempt mod_unload modversions aarch64",
-      "validation": "2026.11.16.1 adds the 5.4 dual build. The QGKI package is built from the OnePlus sm8350 5.4.210 tree with the device config and matches the vendor struct module layout natively (960/384/888); verified on OnePlus 9: plain insmod runs init, my_kthread, sensor ready, hidden + dock passed. The GKI package is the ACK 5.4.302 build (896/376/824) and relies on the loader profile evidence + this_module relocation when installed on a 5.4 QGKI kernel. Clients select the flavour by uname (-qgki- -> 5.4_qgki, else 5.4) and only module_layout is kept from the trusted device profile.",
-      "client_protocol_min": 2,
-      "client_protocol_max": 2,
-      "kernel_tag": "gki",
-      "automatic_selection": false,
-      "allow_force_adapt": true
-    },
     "5.4_qgki": {
       "version": "5.4.210-colors-A13",
       "version_code": 2026111801,
@@ -185,6 +164,27 @@
       "kernel_tag": "qgki",
       "automatic_selection": false,
       "allow_force_adapt": true
+    },
+    "5.4_xiaomi": {
+      "version": "5.4.233-xiaomi-A13",
+      "version_code": 2026110625,
+      "target": "5.4.233-xiaomi-A13",
+      "architecture": "aarch64",
+      "page_size": 4096,
+      "package_format": "LMKOv1",
+      "path": "ko/2026.11.28.1/liming_kernel-5.4.233-xiaomi-A13.lmko",
+      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.11.28.1/liming_kernel-5.4.233-xiaomi-A13.lmko",
+      "size": 3934068,
+      "sha256": "2a93d6bf43dfbe7adce757e9f7fd627317f43f9f850c6925b496a6dc92009938",
+      "plaintext_size": 3933960,
+      "plaintext_sha256": "735cfcb3a73cd630c412408deb855e9a70bf9c77115a89d09711d5295c083362",
+      "vermagic": "5.4.233-qgki-ge0ae3f4f4643 SMP preempt mod_unload modversions aarch64",
+      "validation": "Native Xiaomi renoir build (M2101K9C, MIUI 14 / Android 13, 5.4.233-qgki-ge0ae3f4f4643), built from the device kheaders with the official clang-r416183b. Normal install (force_layout=0) reports susp=0xf70 bps=0xf74 wps=0xf78, input 0x5c8/0x5d8/0x5e8/0x600 and tasks 0x550 (compiled, verified). Six insmod/init/exit/unload cycles and hidden dock passed on device, no CFI/Oops/panic. PTE unavailable (-95) due to KPTI; hardware backend used. Manual selection only.",
+      "client_protocol_min": 2,
+      "client_protocol_max": 2,
+      "kernel_tag": "qgki",
+      "automatic_selection": false,
+      "allow_force_adapt": false
     }
   },
   "client_protocol": {
@@ -195,6 +195,6 @@
     "algorithm": "Ed25519",
     "key_id": "ed25519-49651e3adf306dc5",
     "canonicalization": "sorted-compact-utf8-without-signature",
-    "value": "PghudxRJw8l4/vSk9GsvjoHacHGLy8SXw0/OtrBF7Wu9WfFdt9Z21nwVo3qKI73F4uWdxLXCQq3hMvWN7pf1DA=="
+    "value": "mj3VnDdzUBo2ZvCgEI5q8khcGinuIDQXH0mLAqOsbm1hi3tWfghAjIv536E0XYk1xU4uf6fAbvJRYIK+gvbOBg=="
   }
 }
