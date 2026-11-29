@@ -2,7 +2,7 @@
   "schema_version": 1,
   "channel": "stable",
   "repository": "https://github.com/mikuliming/liming_kernel",
-  "updated_at": "2026-11-29T10:20:00+08:00",
+  "updated_at": "2026-11-29T14:10:00+08:00",
   "key_id": "ed25519-49651e3adf306dc5",
   "module_name": "liming_kernel",
   "module_parameters": {
@@ -165,7 +165,7 @@
       "automatic_selection": false,
       "allow_force_adapt": true
     },
-    "5.4_xiaomi": {
+    "5.4": {
       "version": "5.4.233-xiaomi-A13",
       "version_code": 2026110625,
       "target": "5.4.233-xiaomi-A13",
@@ -195,6 +195,6 @@
     "algorithm": "Ed25519",
     "key_id": "ed25519-49651e3adf306dc5",
     "canonicalization": "sorted-compact-utf8-without-signature",
-    "value": "8RN9bkv2RHdB/NAryAozJkEsO5ReAsxw3qDUKkkz+TBYqCJwqbhdZ/mOZt20ugUvsq5K2JAP4DxzFQV8wfQPCQ=="
+    "value": "9UZfF3sw8NRUAQt1u0lFGpcJ8qROEoB2QUw8B/+NyXNcrhP1FxQecOjsIeN4DyoUijJ9Hni5yTs3fvScyXGICA=="
   }
 }
