@@ -2,7 +2,7 @@
   "schema_version": 1,
   "channel": "stable",
   "repository": "https://github.com/mikuliming/liming_kernel",
-  "updated_at": "2026-11-28T21:40:00+08:00",
+  "updated_at": "2026-11-29T10:20:00+08:00",
   "key_id": "ed25519-49651e3adf306dc5",
   "module_name": "liming_kernel",
   "module_parameters": {
@@ -34,20 +34,20 @@
       "client_protocol_max": 2
     },
     "5.15": {
-      "version": "2026.11.28.1",
-      "version_code": 2026112801,
+      "version": "2026.11.29.1",
+      "version_code": 2026112901,
       "target": "android13-5.15",
       "architecture": "aarch64",
       "page_size": 4096,
       "package_format": "LMKOv1",
-      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.11.28.1/liming_kernel-5.15.lmko",
-      "path": "ko/2026.11.28.1/liming_kernel-5.15.lmko",
-      "size": 3791700,
-      "sha256": "9b5b9a5a213a1adf79c7b89c29f131c174c1fd9809b0a741b6b87d5b2593c9c9",
-      "plaintext_size": 3791592,
-      "plaintext_sha256": "efd9bfc7a1d9f6fdb0f19e42e08d8d8761fc1680541da4df54d79d66e119fb19",
+      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.11.29.1/liming_kernel-5.15.lmko",
+      "path": "ko/2026.11.29.1/liming_kernel-5.15.lmko",
+      "size": 3791548,
+      "sha256": "468b11e9660099254192f2dba48bcff07c548130ce167163cbcdf742874892fe",
+      "plaintext_size": 3791440,
+      "plaintext_sha256": "c4b09616e535f56660d83e2f5ac06422cb982945e0683f4258936641686373c2",
       "vermagic": "5.15.194-android13-5.15.194_r00-dirty SMP preempt mod_unload modversions aarch64",
-      "validation": "2026.11.28.1 adds the vivo RSC QoS/SVP workaround to the 5.15 branch. On load, if /sys/rsc/qos/qos_enable and qos_cpu_enable exist, the driver writes 0 and keeps it off, avoiding the vendor enqueue_svp_task/pick_first_svp_task brk #0x5512 observed on V2243A (5.15.178, Android 15). Non-vivo kernels lack these nodes and skip. Rebuilt from the same 5.15 source tree used for 2026.11.6.25.",
+      "validation": "2026.11.29.1 fixes a regression in the 2026.11.28.1 5.15 package: the vivo RSC QoS workaround referenced filp_open directly, which some vendor 5.15 kernels do not export, so the whole load aborted with \"Unknown symbol filp_open (err -2)\". The workaround now opens the QoS nodes through the kallsyms-resolved x_filp_open() and only when the nodes exist; non-vivo kernels skip it. Rebuilt from the same 5.15 source tree.",
       "client_protocol_min": 2,
       "client_protocol_max": 2
     },
@@ -195,6 +195,6 @@
     "algorithm": "Ed25519",
     "key_id": "ed25519-49651e3adf306dc5",
     "canonicalization": "sorted-compact-utf8-without-signature",
-    "value": "mj3VnDdzUBo2ZvCgEI5q8khcGinuIDQXH0mLAqOsbm1hi3tWfghAjIv536E0XYk1xU4uf6fAbvJRYIK+gvbOBg=="
+    "value": "8RN9bkv2RHdB/NAryAozJkEsO5ReAsxw3qDUKkkz+TBYqCJwqbhdZ/mOZt20ugUvsq5K2JAP4DxzFQV8wfQPCQ=="
   }
 }
