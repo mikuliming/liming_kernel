@@ -2,7 +2,7 @@
   "schema_version": 1,
   "channel": "stable",
   "repository": "https://github.com/mikuliming/liming_kernel",
-  "updated_at": "2026-12-02T19:34:12.419085+08:00",
+  "updated_at": "2026-12-02T23:58:48.919247+08:00",
   "key_id": "ed25519-49651e3adf306dc5",
   "module_name": "liming_kernel",
   "module_parameters": {
@@ -52,20 +52,20 @@
       "client_protocol_max": 2
     },
     "6.1": {
-      "version": "2026.12.2.1",
-      "version_code": 2026120201,
+      "version": "2026.12.2.2",
+      "version_code": 2026120202,
       "target": "android14-6.1",
       "architecture": "aarch64",
       "page_size": 4096,
       "package_format": "LMKOv1",
-      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.12.2.1/liming_kernel-6.1.lmko",
-      "path": "ko/2026.12.2.1/liming_kernel-6.1.lmko",
-      "size": 3977036,
-      "sha256": "490231badd4cc254862b18c563662af594f32a365ccd2cd535827afc92f16aee",
-      "plaintext_size": 3976928,
-      "plaintext_sha256": "ae5f33d345267e0a43c964185b5c22efaaffda494b179df7839af4ef245a5878",
+      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.12.2.2/liming_kernel-6.1.lmko",
+      "path": "ko/2026.12.2.2/liming_kernel-6.1.lmko",
+      "size": 3995892,
+      "sha256": "09a7517ccb095f9a0fddef7fe15c517c0438e654d9c71cb4e14e70e743044d39",
+      "plaintext_size": 3995784,
+      "plaintext_sha256": "b1007d1ed4b9d46f1c6ccc0f5903803f69390aac9974fbc3ebbc557ff73c4eb2",
       "vermagic": "6.1.155-00021-g3e2aa22eb7df SMP preempt mod_unload modversions aarch64",
-      "validation": "2026.12.2.1 raises the SetHookPC V3 payload limit from 4 KiB to 16 KiB. Each call now allocates its payload and result buffers with kvzalloc/kvfree so 16 KiB stays contiguous-safe on 4 KiB-page kernels, while backup and verify remain vmalloc(64 KiB + payload). QUERY copies results up to 16 KiB, and LM_CALL_CAPABILITIES advertises plan_size=65536 and result_size=16384. The SDK caps every blob and the cumulative payload at 16 KiB, Encode checks register and stack-spilled arguments plus per-blob alignment against the negotiated budget, and each session queries CAPABILITIES once, defaulting to 4 KiB so old drivers keep working. UTF-16 strings are limited to 6000 code units (the verified 12080-byte case), and Miku checks the actual UTF-8 script bytes plus the NUL, 32-byte indirect result and 16-byte rounding. Verified on 5.10 (22011211C), 6.1 (23117RK66C) and 6.12 (PLK110): three rounds per device covering hardware and PTE backends, 12000-byte UTF-8 input, 6000-code-unit UTF-16, 6000-byte indirect result readback, over-budget rejection and clean unload, with no reboot and no new kernel exception.",
+      "validation": "2026.12.2.2 is the 6.1-only fix for vendor task_struct layouts. FP save/restore now uses the real task_struct.thread.uw.fpsimd_state offset instead of writing the compiled 0xED0 range, which on vivo MT6989 landed on dmabuf_info and crashed later in clone/QoS paths. Normal installs keep the compiled offset and do not parse BTF. Force-adapted installs resolve task_struct.thread -> thread_struct.uw -> fpsimd_state from BTF; without BTF they derive task_struct.thread from the proven flush_ptrace_hw_breakpoint probe and add the compiled relative offsets. If no reliable offset is available, FP-dependent native calls fail closed. Verified on 6.1 GKI (23117RK66C, BTF fp=0xED0) and vivo V2417A (6.1.145 MT6989, BTF fp=0x1120): 18/18 SetHookPC fixture including FP and post-call clone stress, no reboot; Miku docked the test driver without reinstalling. The other five branches are unchanged at 2026.12.2.1.",
       "client_protocol_min": 2,
       "client_protocol_max": 2
     },
@@ -195,6 +195,6 @@
     "algorithm": "Ed25519",
     "key_id": "ed25519-49651e3adf306dc5",
     "canonicalization": "sorted-compact-utf8-without-signature",
-    "value": "4c/SAS+WAgWG+VWLqga5/oVNmxgxaQihSI381HFLBL/o7vuHbU1d6vwLNNW8rp9GK5RnyMtkmIvnEW9FASA5DQ=="
+    "value": "R5jS+7gdNefQgF04eh4HFrxF8NvZIKlcddSOK7OphtAP2u/ob+iQJNySpSOW4OJDMRpBKriNjMu3IjjIMBkDBg=="
   }
 }
