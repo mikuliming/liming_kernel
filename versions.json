@@ -2,7 +2,7 @@
   "schema_version": 1,
   "channel": "stable",
   "repository": "https://github.com/mikuliming/liming_kernel",
-  "updated_at": "2026-12-04T04:06:02.906951+08:00",
+  "updated_at": "2026-12-05T00:24:18.437585+08:00",
   "key_id": "ed25519-49651e3adf306dc5",
   "module_name": "liming_kernel",
   "module_parameters": {
@@ -88,20 +88,20 @@
       "client_protocol_max": 2
     },
     "6.12": {
-      "version": "2026.12.4.1",
-      "version_code": 2026120401,
+      "version": "2026.12.5.1",
+      "version_code": 2026120501,
       "target": "android16-6.12",
       "architecture": "aarch64",
       "page_size": 4096,
       "package_format": "LMKOv1",
-      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.12.4.1/liming_kernel-6.12.lmko",
-      "path": "ko/2026.12.4.1/liming_kernel-6.12.lmko",
-      "size": 1937996,
-      "sha256": "a41f796da2284dc4ac722fd96ac7ed638b81b511c59602d087132ac2d57efe4d",
-      "plaintext_size": 1937888,
-      "plaintext_sha256": "24394fab79f569f44c7cf2c71d0b2ef11547f6e5633c531f08389602eb7c90d7",
+      "url": "https://raw.githubusercontent.com/mikuliming/liming_kernel/main/ko/2026.12.5.1/liming_kernel-6.12.lmko",
+      "path": "ko/2026.12.5.1/liming_kernel-6.12.lmko",
+      "size": 1976692,
+      "sha256": "778ed0172c667583dca63113620064a1077a99f1339c411ea014e6025489c892",
+      "plaintext_size": 1976584,
+      "plaintext_sha256": "da0aad0e46809d06e23c29fedfcc2201702a7794acd162ee429ebf17907462fd",
       "vermagic": "6.12.52-4k SMP preempt mod_unload modversions aarch64",
-      "validation": "2026.12.4.1 adds read-only 2 MiB PMD THP support on ARM64 4 KiB-page kernels. The page walker previously rejected every PMD leaf as LARGE_PAGE, so reads from anonymous THP-backed VMAs returned -EFAULT even when the page was resident and process_vm_readv could read it (PUBG object table 0x728AB318B0, 24 bytes). The read path now takes pmd_lock, revalidates the leaf, validates it through vm_normal_page_pmd (resolved once from kallsyms), checks head/order-9/PFN consistency, pins the selected 4 KiB tail page and keeps the existing 4 KiB copy/NC contract. Writes, force/NC reads, PUD leaves, hugetlb, protnone, devmap and device mappings remain rejected; 16/64 KiB base-page kernels do not enable the new path. 6.18 uses a pmd_devmap compatibility shim (removed in 6.15+) and head + index instead of the no-longer-exported nth_page. Verified on 6.12.30 (PLK110): the failing address now returns 0 with bytes identical to process_vm_readv, 1000/1000 repeated reads passed, THP first/last pages and 2 MiB boundary crossings matched, and a controlled 2 MiB THP target read normally, rejected writes with -14, returned -14 after MADV_DONTNEED, recovered after touch, survived a 50-cycle DONTNEED/touch race (2998/3000 reads succeeded, 2 in the empty window) and returned -14 after exit, with no Oops or panic. All branches rebuilt; 5.4 packages remain compile/import audited.",
+      "validation": "2026.12.5.1 is the 6.12-only fix for user single-step distribution. On 6.12.93 the native register_user_step_hook callback was registered but never received the PTE/CE single step: the EL0 software-step path do_el0_softstep -> uprobe_single_step_handler -> send_user_sigtrap(TRAP_TRACE) delivered SIGTRAP directly, so the traced target died. The driver now selects the route at runtime: when do_el0_softstep is present it rewrites one entry instruction of send_user_sigtrap with a B to a private immutable gateway inside +/-128 MiB, dispatches through a module stub, and claims only a TRAP_TRACE + user-context step whose caller return address was proven by a bounded CFG walk and whose PTE/CE backend still owns a pending step; everything else executes the relocated original instruction and jumps back to entry+4, so native signal semantics are unchanged. Kernels without do_el0_softstep keep the native step hook. Unload/PREPARE_UNLOAD restores the entry, waits for Tasks RCU and refuses to free the gateway when the word cannot be confirmed. The bridge compiles only for 6.12 and adds no kprobe dependency. Verified on 6.12.93 (prague, 6.12.93): route=inline, patch=send_user_sigtrap entry, ptetest 366935 PTE hits with error=0 and the target alive, CE hardware test 1669216 hits, unload reported owned=2437020 passed=0 reject=0 and a reload re-installed the entry, boot_id unchanged; 6.12.69 (PLK110, 6.12.69): route=native, 300408 PTE hits, unload rc=0. Other branches remain at 2026.12.4.1.",
       "client_protocol_min": 2,
       "client_protocol_max": 2
     },
@@ -195,6 +195,6 @@
     "algorithm": "Ed25519",
     "key_id": "ed25519-49651e3adf306dc5",
     "canonicalization": "sorted-compact-utf8-without-signature",
-    "value": "2Z972F0X+n/MnStJFcQ/8LweNDGdRpaXYfvFPyQIJIDxSwPyjLWOnK4x/6zWbLfr8ilOZk5V3T4xlDjVX0YeAA=="
+    "value": "qH0OE+C3ZLmn8WbjB6vo5Z4sA7TGTl+qLPquS42/nCbimovB67kGOiC2aJfeGcOndAQIZO4v5B2r5CwYAWybDg=="
   }
 }
